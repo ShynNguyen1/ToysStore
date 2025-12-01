@@ -15,10 +15,10 @@ async function insertToy(newToy) {
         await client.connect()
         let db = client.db("Toys")
         let id = await db.collection("products").insertOne(newToy)
-        console.log('Đã thêm đồ chơi vào database:', id.insertedId)
+        console.log('Toy added to database:', id.insertedId)
         return id
     } catch (error) {
-        console.error('Lỗi khi thêm đồ chơi vào database:', error)
+        console.error('Error adding toy to database:', error)
         throw error
     } finally {
         if (client) {
@@ -35,7 +35,7 @@ async function getAllToys() {
         let results = await db.collection("products").find().toArray()
         return results
     } catch (error) {
-        console.error('Lỗi khi lấy danh sách đồ chơi từ database:', error)
+        console.error('Error getting toys list from database:', error)
         throw error
     } finally {
         if (client) {
@@ -51,7 +51,7 @@ async function deleteToyID(id) {
         let db = client.db("Toys")
         await db.collection("products").deleteOne({ _id: ObjectId(id) })
     } catch (error) {
-        console.error('Lỗi khi xóa đồ chơi từ database:', error)
+        console.error('Error deleting toy from database:', error)
         throw error
     } finally {
         if (client) {
@@ -68,7 +68,7 @@ async function updateToy(id, name, price, picture) {
         await db.collection("products").updateOne({ _id: ObjectId(id) },
             { $set: { "name": name, "price": price, "picture": picture } })
     } catch (error) {
-        console.error('Lỗi khi cập nhật đồ chơi trong database:', error)
+        console.error('Error updating toy in database:', error)
         throw error
     } finally {
         if (client) {
@@ -85,7 +85,7 @@ async function findToyID(id) {
         const toyToEdit = await db.collection("products").findOne({ _id: ObjectId(id) })
         return toyToEdit
     } catch (error) {
-        console.error('Lỗi khi tìm đồ chơi trong database:', error)
+        console.error('Error finding toy in database:', error)
         throw error
     } finally {
         if (client) {
@@ -103,7 +103,7 @@ async function searchToyByName(search) {
         const results = await db.collection("products").find({ name: { $regex: search, $options: 'i' } }).toArray()
         return results
     } catch (error) {
-        console.error('Lỗi khi tìm kiếm đồ chơi trong database:', error)
+        console.error('Error searching toys in database:', error)
         throw error
     } finally {
         if (client) {

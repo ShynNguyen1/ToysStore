@@ -11,7 +11,7 @@ app.set('view engine', 'hbs')
 app.set('views', path.join(__dirname, 'views'))
 app.use(express.urlencoded({ extended: true }))
 
-// Middleware để log requests
+// Middleware to log requests
 app.use((req, res, next) => {
     if (req.method === 'POST') {
         console.log('POST Request:', req.url, 'Body:', req.body)
@@ -29,7 +29,7 @@ app.post('/new', async (req, res) => {
         const picture = req.body.txtPicUrl
         
         if (!name || !price || !picture) {
-            return res.status(400).send('Vui lòng điền đầy đủ thông tin!')
+            return res.status(400).send('Please fill in all required fields!')
         }
         
         const newToy = {
@@ -39,11 +39,11 @@ app.post('/new', async (req, res) => {
         }
         
         await insertToy(newToy)
-        console.log('Đã thêm đồ chơi mới:', newToy)
+        console.log('New toy added:', newToy)
         res.redirect('/all')
     } catch (error) {
-        console.error('Lỗi khi thêm đồ chơi:', error)
-        res.status(500).send('Có lỗi xảy ra khi thêm đồ chơi: ' + error.message)
+        console.error('Error adding toy:', error)
+        res.status(500).send('An error occurred while adding the toy: ' + error.message)
     }
 })
 
@@ -60,7 +60,7 @@ app.post('/new-toys', async (req, res) => {
         const picture = req.body.txtPicUrl
         
         if (!name || !price || !picture) {
-            return res.status(400).send('Vui lòng điền đầy đủ thông tin!')
+            return res.status(400).send('Please fill in all required fields!')
         }
         
         const newToy = {
@@ -70,11 +70,11 @@ app.post('/new-toys', async (req, res) => {
         }
         
         await insertToy(newToy)
-        console.log('Đã thêm đồ chơi mới:', newToy)
+        console.log('New toy added:', newToy)
         res.redirect('/all')
     } catch (error) {
-        console.error('Lỗi khi thêm đồ chơi:', error)
-        res.status(500).send('Có lỗi xảy ra khi thêm đồ chơi: ' + error.message)
+        console.error('Error adding toy:', error)
+        res.status(500).send('An error occurred while adding the toy: ' + error.message)
     }
 })
 app.get('/all', async (req, res) => {
@@ -82,8 +82,8 @@ app.get('/all', async (req, res) => {
         let all = await getAllToys()
         res.render('allToy', { all: all })
     } catch (error) {
-        console.error('Lỗi khi lấy danh sách đồ chơi:', error)
-        res.status(500).send('Có lỗi xảy ra khi lấy danh sách đồ chơi: ' + error.message)
+        console.error('Error getting toys list:', error)
+        res.status(500).send('An error occurred while getting the toys list: ' + error.message)
     }
 })
 app.get('/delete', async (req, res) => {
@@ -114,5 +114,12 @@ hbs.registerHelper('checkPrice', function (price) {
     return price >= 500;
 })
 const PORT = process.env.PORT || 4000
-app.listen(PORT)
-console.log("Server is running!")
+const HOST = process.env.HOST || '0.0.0.0'
+
+app.listen(PORT, HOST, () => {
+    console.log("Server is running!")
+    console.log(`Local:   http://localhost:${PORT}`)
+    console.log(`Network: http://192.168.1.12:${PORT}`)
+    console.log(`Public:  http://27.76.186.15:${PORT}`)
+    console.log(`\nServer is listening on all interfaces (0.0.0.0:${PORT})`)
+})

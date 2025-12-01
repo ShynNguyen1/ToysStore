@@ -33,24 +33,24 @@
     </nav>
     <div class="container mt-5">
         <div class="mb-3 text-center">
-            <h1 style="color: green;">Thêm Đồ Chơi Mới</h1>
-            <p class="lead">Điền thông tin để thêm đồ chơi mới vào hệ thống</p>
+            <h1 style="color: green;">Add New Toy</h1>
+            <p class="lead">Fill in the information below to add a new toy to the system</p>
             <form action="/new" method="post" class="mt-4">
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Tên đồ chơi</label><br>
-                    <input type="text" name="txtName" class="form-control" placeholder="Nhập tên đồ chơi" required>
+                    <label class="form-label fw-bold">Toy Name</label><br>
+                    <input type="text" name="txtName" class="form-control" placeholder="Enter toy name" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Giá ($)</label><br>
-                    <input type="number" name="txtPrice" class="form-control" placeholder="Nhập giá" step="0.01" required>
+                    <label class="form-label fw-bold">Price ($)</label><br>
+                    <input type="number" name="txtPrice" class="form-control" placeholder="Enter price" step="0.01" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">URL Hình ảnh</label><br>
-                    <input type="url" name="txtPicUrl" class="form-control" placeholder="Nhập URL hình ảnh" required>
+                    <label class="form-label fw-bold">Picture URL</label><br>
+                    <input type="url" name="txtPicUrl" class="form-control" placeholder="Enter image URL" required>
                 </div>
                 <div class="mb-3">
-                    <input type="submit" value="Thêm Đồ Chơi" class="btn btn-success btn-lg" style="background-color:orange; border-color:orange; color:white;">
-                    <a href="/all" class="btn btn-secondary btn-lg ms-2">Hủy</a>
+                    <input type="submit" value="Add New Toy" class="btn btn-success btn-lg" style="background-color:orange; border-color:orange; color:white;">
+                    <a href="/all" class="btn btn-secondary btn-lg ms-2">Cancel</a>
                 </div>
             </form>
         </div>

@@ -1,4 +1,12 @@
 {
+  "name": "toys-store",
+  "version": "1.0.0",
+  "description": "Toy management system with CRUD operations",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "dev": "node main.js"
+  },
   "dependencies": {
     "express": "^4.18.2",
     "hbs": "^4.2.0",

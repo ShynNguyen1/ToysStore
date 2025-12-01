@@ -33,25 +33,25 @@
     </nav>
     <div class="container mt-5">
         <div class="mb-3 text-center">
-            <h1 style="color: green;">Sửa Thông Tin Đồ Chơi</h1>
-            <p class="lead">Cập nhật thông tin đồ chơi</p>
+            <h1 style="color: green;">Edit Toy</h1>
+            <p class="lead">Update toy information</p>
             <form action="/edit" method="post" class="mt-4">
                 <input type="hidden" name="id" value="{{toy._id}}">
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Tên đồ chơi</label><br>
+                    <label class="form-label fw-bold">Toy Name</label><br>
                     <input type="text" name="txtName" value="{{toy.name}}" class="form-control" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Giá ($)</label><br>
+                    <label class="form-label fw-bold">Price ($)</label><br>
                     <input type="number" name="txtPrice" value="{{toy.price}}" class="form-control" step="0.01" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">URL Hình ảnh</label><br>
+                    <label class="form-label fw-bold">Picture URL</label><br>
                     <input type="url" name="txtPicUrl" value="{{toy.picture}}" class="form-control" required>
                 </div>
                 <div class="mb-3">
-                    <input type="submit" value="Cập nhật" class="btn btn-success btn-lg" style="background-color:orange; border-color:orange; color:white;">
-                    <a href="/all" class="btn btn-secondary btn-lg ms-2">Hủy</a>
+                    <input type="submit" value="Update Toy" class="btn btn-success btn-lg" style="background-color:orange; border-color:orange; color:white;">
+                    <a href="/all" class="btn btn-secondary btn-lg ms-2">Cancel</a>
                 </div>
             </form>
         </div>
