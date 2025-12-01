@@ -35,18 +35,29 @@
         <div class="mb-3 text-center">
             <h1 style="color: green;">Add New Toy</h1>
             <p class="lead">Fill in the information below to add a new toy to the system</p>
-            <form action="/new" method="post" class="mt-4">
+            
+            <!-- Alert container -->
+            <div id="alertContainer" class="mt-3">
+                {{#if error}}
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>Warning!</strong> {{error}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {{/if}}
+            </div>
+            
+            <form action="/new" method="post" class="mt-4" id="toyForm" onsubmit="return validateForm(event)">
                 <div class="mb-3">
                     <label class="form-label fw-bold">Toy Name</label><br>
-                    <input type="text" name="txtName" class="form-control" placeholder="Enter toy name" required>
+                    <input type="text" name="txtName" class="form-control" placeholder="Enter toy name" value="{{formData.name}}" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-bold">Price ($)</label><br>
-                    <input type="number" name="txtPrice" class="form-control" placeholder="Enter price" step="0.01" required>
+                    <input type="number" name="txtPrice" class="form-control" placeholder="Enter price" step="0.01" value="{{formData.price}}" required>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Picture URL</label><br>
-                    <input type="url" name="txtPicUrl" class="form-control" placeholder="Enter image URL" required>
+                    <label class="form-label fw-bold">Picture URL <span class="text-muted">(Optional)</span></label><br>
+                    <input type="url" name="txtPicUrl" class="form-control" placeholder="Enter image URL (optional)" value="{{formData.picture}}">
                 </div>
                 <div class="mb-3">
                     <input type="submit" value="Add New Toy" class="btn btn-success btn-lg" style="background-color:orange; border-color:orange; color:white;">
@@ -58,6 +69,49 @@
             <img src="https://u6wdnj9wggobj.vcdn.cloud/media/wysiwyg/homepage/sub-banner-system-100.jpg" alt="mykingdom" class="img-fluid">
         </div>
     </div>
+    
+    <script>
+        function validateForm(event) {
+            const name = document.querySelector('input[name="txtName"]').value.trim();
+            const price = document.querySelector('input[name="txtPrice"]').value.trim();
+            const alertContainer = document.getElementById('alertContainer');
+            
+            // Clear previous alerts
+            alertContainer.innerHTML = '';
+            
+            // Validate
+            if (!name || !price) {
+                event.preventDefault();
+                const missingFields = [];
+                if (!name) missingFields.push('Toy Name');
+                if (!price) missingFields.push('Price');
+                
+                const alertHTML = `
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <strong>Warning!</strong> Please fill in the following required fields: ${missingFields.join(', ')}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+                alertContainer.innerHTML = alertHTML;
+                return false;
+            }
+            
+            // Validate price is a valid number
+            if (isNaN(price) || parseFloat(price) <= 0) {
+                event.preventDefault();
+                const alertHTML = `
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <strong>Warning!</strong> Please enter a valid price (must be a positive number).
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+                alertContainer.innerHTML = alertHTML;
+                return false;
+            }
+            
+            return true;
+        }
+    </script>
 </body>
 
 </html>

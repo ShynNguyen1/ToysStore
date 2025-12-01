@@ -28,14 +28,30 @@ app.post('/new', async (req, res) => {
         const price = req.body.txtPrice
         const picture = req.body.txtPicUrl
         
-        if (!name || !price || !picture) {
-            return res.status(400).send('Please fill in all required fields!')
+        if (!name || !price) {
+            return res.render('newToy', { 
+                error: 'Please fill in name and price!',
+                formData: { name: name || '', price: price || '', picture: picture || '' }
+            })
+        }
+        
+        // Validate price is a valid number
+        const priceNum = Number.parseFloat(price)
+        if (isNaN(priceNum) || priceNum <= 0) {
+            return res.render('newToy', { 
+                error: 'Please enter a valid price (must be a positive number)!',
+                formData: { name: name || '', price: price || '', picture: picture || '' }
+            })
         }
         
         const newToy = {
             name: name,
-            price: Number.parseFloat(price),
-            picture: picture
+            price: priceNum
+        }
+        
+        // Add picture only if provided
+        if (picture && picture.trim() !== '') {
+            newToy.picture = picture.trim()
         }
         
         await insertToy(newToy)
@@ -48,10 +64,10 @@ app.post('/new', async (req, res) => {
 })
 
 app.get('/new', (req, res) => {
-    res.render('newToy')
+    res.render('newToy', { error: null, formData: { name: '', price: '', picture: '' } })
 })
 app.get('/new-toys', (req, res) => {
-    res.render('newToys')
+    res.render('newToys', { error: null, formData: { name: '', price: '', picture: '' } })
 })
 app.post('/new-toys', async (req, res) => {
     try {
@@ -59,14 +75,30 @@ app.post('/new-toys', async (req, res) => {
         const price = req.body.txtPrice
         const picture = req.body.txtPicUrl
         
-        if (!name || !price || !picture) {
-            return res.status(400).send('Please fill in all required fields!')
+        if (!name || !price) {
+            return res.render('newToys', { 
+                error: 'Please fill in name and price!',
+                formData: { name: name || '', price: price || '', picture: picture || '' }
+            })
+        }
+        
+        // Validate price is a valid number
+        const priceNum = Number.parseFloat(price)
+        if (isNaN(priceNum) || priceNum <= 0) {
+            return res.render('newToys', { 
+                error: 'Please enter a valid price (must be a positive number)!',
+                formData: { name: name || '', price: price || '', picture: picture || '' }
+            })
         }
         
         const newToy = {
             name: name,
-            price: Number.parseFloat(price),
-            picture: picture
+            price: priceNum
+        }
+        
+        // Add picture only if provided
+        if (picture && picture.trim() !== '') {
+            newToy.picture = picture.trim()
         }
         
         await insertToy(newToy)
